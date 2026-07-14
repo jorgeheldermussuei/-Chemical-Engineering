@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bem-vindo à Engenharia Química — EngHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0D1117;
+      --surface: #161B22;
+      --border:  #21262D;
+      --accent:  #2F81F7;
+      --accent2: #3DDC84;
+      --amber:   #F0A500;
+      --purple:  #A78BFA;
+      --text:    #E6EDF3;
+      --muted:   #8B949E;
+      --tag-bg:  #1C2128;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 60px;
+      background: rgba(13,17,23,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.2rem;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-back {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--muted); font-size: 0.875rem;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--text); }
+
+    /* ── HERO DO ARTIGO ── */
+    .article-hero {
+      max-width: 860px; margin: 0 auto;
+      padding: 60px 2rem 40px;
+    }
+
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb span { color: var(--border); }
+
+    .article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+    .tag {
+      font-size: 0.72rem; font-family: 'JetBrains Mono', monospace;
+      background: var(--tag-bg); border: 1px solid var(--border);
+      border-radius: 4px; padding: 3px 10px; color: var(--muted);
+    }
+    .tag.chem { color: var(--purple); border-color: var(--purple); }
+    .tag.free { color: var(--accent2); border-color: var(--accent2); }
+
+    .article-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700; letter-spacing: -1px;
+      line-height: 1.2; margin-bottom: 18px;
+    }
+
+    .article-title em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--purple), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .article-subtitle {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 640px; margin-bottom: 32px;
+      line-height: 1.65;
+    }
+
+    .article-meta-bar {
+      display: flex; align-items: center; gap: 20px;
+      flex-wrap: wrap;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    .meta-item { display: flex; align-items: center; gap: 6px; }
+    .meta-dot { color: var(--border); }
+
+    /* ── HERO IMAGE ── */
+    .hero-image {
+      max-width: 860px; margin: 32px auto;
+      padding: 0 2rem;
+    }
+
+    .hero-image img {
+      width: 100%; border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover; max-height: 420px;
+    }
+
+    .img-caption {
+      text-align: center; font-size: 0.78rem;
+      color: var(--muted); margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── ARTICLE BODY ── */
+    .article-layout {
+      max-width: 860px; margin: 0 auto;
+      padding: 0 2rem 80px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .article-content { min-width: 0; }
+
+    /* TOC sidebar */
+    .toc {
+      position: sticky; top: 80px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px;
+    }
+
+    .toc-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .toc ul { list-style: none; }
+    .toc li { margin-bottom: 8px; }
+    .toc a {
+      font-size: 0.82rem; color: var(--muted);
+      transition: color .2s; line-height: 1.4;
+      display: block;
+    }
+    .toc a:hover { color: var(--accent); }
+
+    /* Typography */
+    .article-content h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem; font-weight: 700;
+      letter-spacing: -0.4px;
+      margin: 48px 0 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .article-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem; font-weight: 600;
+      margin: 28px 0 10px; color: var(--text);
+    }
+
+    .article-content p { margin-bottom: 18px; color: #C9D1D9; }
+
+    .article-content strong { color: var(--text); font-weight: 600; }
+
+    /* Highlight box */
+    .highlight-box {
+      background: var(--tag-bg);
+      border-left: 3px solid var(--purple);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 20px; margin: 28px 0;
+    }
+
+    .highlight-box p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .highlight-box strong { color: var(--purple); }
+
+    /* Info cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px; margin: 28px 0;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 18px 16px;
+    }
+
+    .info-card-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .info-card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; font-weight: 600; margin-bottom: 6px;
+    }
+    .info-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* Equipment section */
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px; margin: 28px 0;
+    }
+
+    .equip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .equip-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+
+    .equip-img {
+      width: 100%; height: 160px;
+      object-fit: cover;
+      background: var(--tag-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .equip-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .equip-body { padding: 14px; }
+
+    .equip-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 0.9rem; margin-bottom: 6px;
+    }
+
+    .equip-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+    /* Article image inline */
+    .article-image {
+      margin: 32px 0;
+      border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .article-image img {
+      width: 100%; max-height: 340px;
+      object-fit: cover; display: block;
+    }
+
+    .article-image figcaption {
+      padding: 10px 16px;
+      font-size: 0.78rem; color: var(--muted);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Areas list */
+    .areas-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px; margin: 20px 0;
+    }
+
+    .area-item {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+
+    .area-item span:first-child { font-size: 1.2rem; }
+
+    /* CTA de assinatura */
+    .subscribe-cta {
+      background: linear-gradient(135deg, #0d1e33, #1a0d33);
+      border: 1px solid var(--accent);
+      border-radius: 12px; padding: 32px;
+      margin: 40px 0; text-align: center;
+    }
+
+    .subscribe-cta h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; margin-bottom: 10px;
+    }
+
+    .subscribe-cta p { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 22px; border-radius: 6px;
+      font-size: 0.875rem; font-weight: 500;
+      cursor: pointer; border: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn:hover { opacity: .85; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 2rem;
+      text-align: center;
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    footer span { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+      }
+      .toc { display: none; }
+      .article-hero { padding: 40px 1rem 24px; }
+      .hero-image { padding: 0 1rem; }
+      .article-layout { padding: 0 1rem 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Eng<span>Hub</span></div>
+  <a href="index.html" class="nav-back">← Voltar ao início</a>
+</nav>
+
+<!-- HERO DO ARTIGO -->
+<div class="article-hero">
+  <div class="breadcrumb">
+    <a href="#">Início</a>
+    <span>/</span>
+    <a href="#">Engenharia Química</a>
+    <span>/</span>
+    Bem-vindo à Engenharia Química
+  </div>
+
+  <div class="article-tags">
+    <span class="tag chem">🧪 Engenharia Química</span>
+    <span class="tag free">✓ Gratuito</span>
+    <span class="tag">Introdução</span>
+    <span class="tag">Iniciantes</span>
+  </div>
+
+  <h1 class="article-title">Bem-vindo à<br /><em>Engenharia Química</em></h1>
+
+  <p class="article-subtitle">
+    Um guia completo sobre o que é o curso, como ele funciona, onde actua o engenheiro químico e por que esta profissão é essencial para a sociedade moderna.
+  </p>
+
+  <div class="article-meta-bar">
+    <div class="meta-item">✍️ EngHub Editorial</div>
+    <div class="meta-dot">·</div>
+    <div class="meta-item">📅 Julho 2025</div>
+    <div class="meta-dot">·</div>
+    <div class="meta-item">⏱ 12 min de leitura</div>
+    <div class="meta-dot">·</div>
+    <div class="meta-item">👁 Nível: Iniciante</div>
+  </div>
+</div>
+
+<!-- HERO IMAGE -->
+<div class="hero-image">
+  <img src="https://images.unsplash.com/photo-1565953522043-baea26b83b7e?w=1200&q=80" alt="Refinaria petroquímica ao entardecer" />
+  <div class="img-caption">// Planta petroquímica — um dos principais campos de actuação do engenheiro químico</div>
+</div>
+
+<!-- LAYOUT: conteúdo + TOC -->
+<div class="article-layout">
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <article class="article-content">
+
+    <h2 id="o-que-e">O que é a Engenharia Química?</h2>
+
+    <p>A Engenharia Química é a área da engenharia que estuda e aplica princípios da física, química, matemática e biologia para <strong>transformar matérias-primas em produtos úteis para a sociedade</strong>. Se você usa combustível, toma medicamentos, bebe água tratada ou utiliza plástico, está a consumir o resultado do trabalho de um engenheiro químico.</p>
+
+    <p>Diferente do químico — que trabalha no nível molecular e laboratorial — o engenheiro químico pensa em <strong>escala industrial</strong>: como produzir toneladas de um produto de forma eficiente, segura, económica e sustentável.</p>
+
+    <div class="highlight-box">
+      <p><strong>Em resumo:</strong> A Engenharia Química transforma o que a ciência descobre no laboratório em processos industriais que funcionam no mundo real — em grande escala e com viabilidade económica.</p>
+    </div>
+
+    <figure class="article-image">
+      <img src="https://images.unsplash.com/photo-1532094349884-543559059dce?w=900&q=80" alt="Laboratório de engenharia química com reactores de vidro" />
+      <figcaption>// Do laboratório para a fábrica: a essência da engenharia química</figcaption>
+    </figure>
+
+    <h2 id="como-funciona">Como funciona o curso?</h2>
+
+    <p>O curso de Engenharia Química tem duração média de <strong>5 anos</strong> (podendo variar entre 4 e 6 anos dependendo da universidade e do país). É dividido em ciclos de formação que vão do mais teórico ao mais prático:</p>
+
+    <h3>Ciclo Básico (1º e 2º ano)</h3>
+    <p>Nesta fase, o estudante constrói a base científica necessária para entender os processos industriais. As disciplinas são mais próximas das ciências exactas:</p>
+
+    <div class="cards-grid">
+      <div class="info-card">
+        <div class="info-card-icon">🔢</div>
+        <div class="info-card-title">Cálculo e Álgebra</div>
+        <div class="info-card-desc">Derivadas, integrais, equações diferenciais — ferramentas essenciais para modelar processos.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⚗️</div>
+        <div class="info-card-title">Química Geral e Orgânica</div>
+        <div class="info-card-desc">Ligações, reacções, compostos orgânicos — a linguagem da matéria.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⚡</div>
+        <div class="info-card-title">Física</div>
+        <div class="info-card-desc">Mecânica dos fluidos, termodinâmica básica, transferência de energia.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🧬</div>
+        <div class="info-card-title">Bioquímica</div>
+        <div class="info-card-desc">Base para processos biotecnológicos e farmacêuticos.</div>
+      </div>
+    </div>
+
+    <h3>Ciclo Profissional (3º ao 5º ano)</h3>
+    <p>A partir do 3º ano, as disciplinas tornam-se mais específicas da engenharia química. É aqui que o estudante entra em contacto com os <strong>grandes temas da profissão</strong>:</p>
+
+    <div class="cards-grid">
+      <div class="info-card">
+        <div class="info-card-icon">🔄</div>
+        <div class="info-card-title">Operações Unitárias</div>
+        <div class="info-card-desc">Destilação, filtração, absorção, extracção, secagem e muito mais.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🔥</div>
+        <div class="info-card-title">Termodinâmica Química</div>
+        <div class="info-card-desc">Equilíbrio de fases, energia de Gibbs, ciclos termodinâmicos.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">💥</div>
+        <div class="info-card-title">Cinética Química</div>
+        <div class="info-card-desc">Velocidade das reacções, catalisadores, design de reactores.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🏭</div>
+        <div class="info-card-title">Projecto de Processos</div>
+        <div class="info-card-desc">Integrar tudo: projectar uma planta industrial do zero.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🌡️</div>
+        <div class="info-card-title">Transferência de Calor e Massa</div>
+        <div class="info-card-desc">Como energia e matéria se movem dentro dos equipamentos.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🖥️</div>
+        <div class="info-card-title">Simulação de Processos</div>
+        <div class="info-card-desc">Software como Aspen Plus, HYSYS para modelar plantas virtuais.</div>
+      </div>
+    </div>
+
+    <h2 id="equipamentos">Principais equipamentos industriais</h2>
+
+    <p>Um dos aspectos mais fascinantes da Engenharia Química é o contacto com equipamentos de grande porte que transformam materiais em escala industrial. Conhecer esses equipamentos é parte fundamental da formação do engenheiro químico.</p>
+
+    <div class="equipment-grid">
+      <div class="equip-card">
+        <div class="equip-img">
+          <img src="https://images.unsplash.com/photo-1581092921461-7031e7aa94a5?w=500&q=80" alt="Trocador de calor industrial" />
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">🌡️ Trocador de Calor</div>
+          <div class="equip-desc">Transfere energia térmica entre dois fluidos sem os misturar. Essencial em refinarias, indústria alimentar e petroquímica.</div>
+        </div>
+      </div>
+
+      <div class="equip-card">
+        <div class="equip-img" style="background:linear-gradient(135deg,#0d1e33,#1a0d33);font-size:3rem;display:flex;align-items:center;justify-content:center;">🏗️</div>
+        <div class="equip-body">
+          <div class="equip-name">🏗️ Torre de Destilação</div>
+          <div class="equip-desc">Separa misturas líquidas com base na diferença de pontos de ebulição. Presente em toda refinaria de petróleo.</div>
+        </div>
+      </div>
+
+      <div class="equip-card">
+        <div class="equip-img" style="background:linear-gradient(135deg,#001a10,#0d1a0d);font-size:3rem;display:flex;align-items:center;justify-content:center;">💨</div>
+        <div class="equip-body">
+          <div class="equip-name">💨 Absorvedor</div>
+          <div class="equip-desc">Remove componentes gasosos indesejáveis de uma corrente de gás usando um solvente líquido. Muito usado no tratamento de gases.</div>
+        </div>
+      </div>
+
+      <div class="equip-card">
+        <div class="equip-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Bomba centrífuga industrial" />
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">⚙️ Bombas Industriais</div>
+          <div class="equip-desc">Movem fluidos de um ponto a outro dentro da planta. São os equipamentos mais comuns em qualquer processo químico.</div>
+        </div>
+      </div>
+
+      <div class="equip-card">
+        <div class="equip-img" style="background:linear-gradient(135deg,#1a1200,#2a1e00);font-size:3rem;display:flex;align-items:center;justify-content:center;">🌀</div>
+        <div class="equip-body">
+          <div class="equip-name">🌀 Centrífuga</div>
+          <div class="equip-desc">Separa sólidos de líquidos ou líquidos de densidades diferentes por meio da força centrífuga. Amplamente usada na indústria farmacêutica.</div>
+        </div>
+      </div>
+
+      <div class="equip-card">
+        <div class="equip-img" style="background:linear-gradient(135deg,#1a0020,#0d0020);font-size:3rem;display:flex;align-items:center;justify-content:center;">🔧</div>
+        <div class="equip-body">
+          <div class="equip-name">🔧 Compressor</div>
+          <div class="equip-desc">Aumenta a pressão de gases para transporte em tubagens ou para reacções que requerem alta pressão.</div>
+        </div>
+      </div>
+
+      <div class="equip-card">
+        <div class="equip-img">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&q=80" alt="Reactor químico industrial" />
+        </div>
+        <div class="equip-body">
+          <div class="equip-name">⚗️ Reactor Químico</div>
+          <div class="equip-desc">O coração do processo: onde as reacções químicas ocorrem de forma controlada. Pode ser em batelada, contínuo ou semi-contínuo.</div>
+        </div>
+      </div>
+
+      <div class="equip-card">
+        <div class="equip-img" style="background:linear-gradient(135deg,#001520,#001020);font-size:3rem;display:flex;align-items:center;justify-content:center;">🪨</div>
+        <div class="equip-body">
+          <div class="equip-name">🪨 Sedimentador</div>
+          <div class="equip-desc">Separa partículas sólidas de suspensões líquidas por gravidade. Muito usado no tratamento de água e mineração.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="areas">Áreas de actuação</h2>
+
+    <p>A Engenharia Química é uma das carreiras com maior <strong>versatilidade de mercado</strong>. O engenheiro químico pode trabalhar em sectores completamente diferentes, sempre com papel estratégico na produção e na sustentabilidade:</p>
+
+    <div class="areas-list">
+      <div class="area-item"><span>🛢️</span><span>Petróleo e Gás</span></div>
+      <div class="area-item"><span>💊</span><span>Farmacêutica</span></div>
+      <div class="area-item"><span>🌊</span><span>Tratamento de Água</span></div>
+      <div class="area-item"><span>🌱</span><span>Agroindústria</span></div>
+      <div class="area-item"><span>🔋</span><span>Energias Renováveis</span></div>
+      <div class="area-item"><span>🧴</span><span>Cosméticos e Higiene</span></div>
+      <div class="area-item"><span>🍺</span><span>Alimentos e Bebidas</span></div>
+      <div class="area-item"><span>♻️</span><span>Gestão de Resíduos</span></div>
+      <div class="area-item"><span>🧱</span><span>Materiais e Polímeros</span></div>
+      <div class="area-item"><span>🌍</span><span>Consultoria Ambiental</span></div>
+    </div>
+
+    <h2 id="importancia">Por que a Engenharia Química é essencial?</h2>
+
+    <p>Vivemos numa sociedade que depende profundamente dos processos químicos industriais. Sem a engenharia química, não teríamos:</p>
+
+    <div class="highlight-box">
+      <p>🌍 <strong>Água potável</strong> tratada em escala para cidades inteiras<br/>
+      💊 <strong>Medicamentos</strong> produzidos com pureza e segurança<br/>
+      ⛽ <strong>Combustíveis</strong> refinados para transporte e energia<br/>
+      🌾 <strong>Fertilizantes</strong> que alimentam mais de 8 mil milhões de pessoas<br/>
+      ♻️ <strong>Processos sustentáveis</strong> que reduzem o impacto ambiental da indústria</p>
+    </div>
+
+    <p>Com o avanço das energias renováveis, da biotecnologia e da química verde, o papel do engenheiro químico tornou-se ainda mais estratégico. A transição energética global — de combustíveis fósseis para fontes renováveis — depende fortemente de <strong>novos processos químicos e materiais inovadores</strong>.</p>
+
+    <figure class="article-image">
+      <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900&q=80" alt="Painéis solares e turbinas eólicas — engenharia química nas energias renováveis" />
+      <figcaption>// A transição energética é um dos grandes desafios da Engenharia Química moderna</figcaption>
+    </figure>
+
+    <h2 id="conclusao">Conclusão</h2>
+
+    <p>A Engenharia Química é ao mesmo tempo uma das carreiras mais desafiadoras e mais recompensadoras da engenharia. Exige uma base sólida em ciências exactas, pensamento sistémico e criatividade para resolver problemas complexos de produção industrial.</p>
+
+    <p>Se você está a considerar seguir este caminho, saiba que estará a escolher uma profissão com <strong>alta empregabilidade, impacto real na sociedade</strong> e a possibilidade de actuar nas fronteiras da ciência e da tecnologia — da produção de medicamentos à criação de novos materiais sustentáveis.</p>
+
+    <p>Nos próximos artigos aqui no EngHub, vamos explorar em detalhe cada uma das grandes áreas da Engenharia Química: operações unitárias, cinética de reactores, termodinâmica aplicada e muito mais.</p>
+
+    <div class="subscribe-cta">
+      <h3>Gostou deste artigo?</h3>
+      <p>Cadastre-se gratuitamente para receber os próximos artigos sobre Engenharia Química directamente no seu e-mail.</p>
+      <button class="btn btn-primary">Cadastrar grátis →</button>
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR: TOC -->
+  <aside>
+    <div class="toc">
+      <div class="toc-title">// Neste artigo</div>
+      <ul>
+        <li><a href="#o-que-e">O que é a Eng. Química?</a></li>
+        <li><a href="#como-funciona">Como funciona o curso?</a></li>
+        <li><a href="#equipamentos">Equipamentos industriais</a></li>
+        <li><a href="#areas">Áreas de actuação</a></li>
+        <li><a href="#importancia">Importância para a sociedade</a></li>
+        <li><a href="#conclusao">Conclusão</a></li>
+      </ul>
+    </div>
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>EngHub</span> — Conhecimento de Engenharia acessível a todos. © 2025
+</footer>
+
+</body>
+</html>
